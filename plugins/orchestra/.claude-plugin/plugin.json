@@ -1,0 +1,17 @@
+{
+  "name": "orchestra",
+  "version": "1.0.0",
+  "description": "Multi-agent orchestration for structured TDD development. /orchestra conducts a Plan -> Implement -> Review -> Commit cycle, delegating planning and review to Claude subagents and implementation to ChatGPT Codex via the `codex` CLI. Requires the `codex` CLI and the `claude-code-setup` plugin.",
+  "author": {
+    "name": "jai",
+    "email": "terraformars2621@gmail.com"
+  },
+  "keywords": [
+    "orchestration",
+    "tdd",
+    "codex",
+    "multi-agent",
+    "workflow",
+    "code-review"
+  ]
+}

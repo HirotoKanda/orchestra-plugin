@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "orchestra-marketplace",
+  "description": "Marketplace hosting the orchestra plugin — Claude Code + Codex TDD orchestration.",
+  "owner": {
+    "name": "jai",
+    "email": "terraformars2621@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "orchestra",
+      "description": "Multi-agent orchestration for structured TDD development. /orchestra conducts a Plan -> Implement -> Review -> Commit cycle, delegating planning/review to Claude subagents and implementation to ChatGPT Codex via the `codex` CLI.",
+      "author": {
+        "name": "jai"
+      },
+      "category": "workflow",
+      "source": "./plugins/orchestra"
+    }
+  ]
+}
