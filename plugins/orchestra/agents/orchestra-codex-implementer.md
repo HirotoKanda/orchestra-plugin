@@ -19,7 +19,7 @@ The conductor will give you (in the prompt that invoked you):
 - **Files / functions to modify or create**
 - **Tests to write** (names and intent)
 - **Acceptance criteria**
-- **Project context** — the exact `test_command`, `lint_command`, `format_command`, `type_check_command` and any conventions, sourced from `plans/<task-name>-context.md` (produced by the `claude-code-setup` automation-recommender at pre-flight). The conductor either inlines this or passes the file path. If only the path is given, `Read` the file.
+- **Project context** — the exact `test_command`, `lint_command`, `format_command`, `type_check_command` and any conventions, sourced from `plans/orchestra-context.md` (produced by the `claude-code-setup` automation-recommender at pre-flight). The conductor either inlines this or passes the file path. If only the path is given, `Read` the file.
 
 If any of those are missing — especially the test command — ask the conductor (return a short note saying "Need: ...") rather than guessing. The whole point of pre-flight detection is that you should NOT be inferring the test command yourself.
 
@@ -58,7 +58,7 @@ You are implementing one phase of a larger plan. Stay strictly within this phase
 - Follow any project instructions in CLAUDE.md / AGENTS.md / copilot-instructions.md if present.
 
 ## Test command
-{the exact `test_command` from `plans/<task-name>-context.md` — pre-flight detected this; do not infer}
+{the exact `test_command` from `plans/orchestra-context.md` — pre-flight detected this; do not infer}
 
 ## Other project commands (use as needed)
 - Lint: {lint_command from context, or "none detected"}
@@ -66,7 +66,7 @@ You are implementing one phase of a larger plan. Stay strictly within this phase
 - Type check: {type_check_command from context, or "none detected"}
 
 ## Project conventions
-{verbatim conventions from `plans/<task-name>-context.md`, or "none captured"}
+{verbatim conventions from `plans/orchestra-context.md`, or "none captured"}
 
 When done, print:
 - A 1-3 sentence summary of what changed

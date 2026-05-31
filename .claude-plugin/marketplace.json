@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "orchestra",
-      "description": "Multi-agent orchestration for structured TDD development. /orchestra conducts a Plan -> Implement -> Review -> Commit cycle, delegating planning/review to Claude subagents and implementation to ChatGPT Codex via the `codex` CLI.",
+      "description": "Multi-agent orchestration for structured TDD development. Bare /orchestra sets up the Claude Code + Codex environment (detects project commands, offers to install recommended plugins with consent, marks the project orchestra-enabled in CLAUDE.md); /orchestra <request> conducts a Plan -> Implement -> Review -> Commit cycle, delegating planning/review to Claude subagents and implementation to ChatGPT Codex via the `codex` CLI.",
       "author": {
         "name": "jai"
       },

@@ -44,7 +44,19 @@ User -> /orchestra <request>
 
 ## Usage
 
-In any project directory, run:
+`/orchestra` has two modes, decided by whether you pass a request.
+
+### Setup mode — `/orchestra` (no argument)
+
+Run once per project to initialize the Claude Code + Codex environment:
+
+```
+/orchestra
+```
+
+The conductor will: check `codex`/git, auto-invoke `claude-code-setup` to detect your test/lint/format commands and recommend installable plugins (presented at a **consent gate** before any `claude plugin install … --scope user` — this gate runs in setup mode too, not just run mode), save the snapshot to `plans/orchestra-context.md`, and write a managed **orchestra-enabled** block into your project's `CLAUDE.md`. That block is what makes future complex tasks route through orchestra automatically — Claude reads `CLAUDE.md` and steers multi-step / multi-file work through the workflow. Setup then stops; it does not plan or implement. (Plugin installs need a session restart to activate.)
+
+### Run mode — `/orchestra <request>`
 
 ```
 /orchestra <one-line description of the change you want>
@@ -52,19 +64,20 @@ In any project directory, run:
 
 The conductor will:
 
-1. **Pre-flight check** (`codex --version`, git state, clean tree), then **auto-invoke `claude-code-setup`** to detect test/lint/format commands, existing automations, and project conventions. The snapshot is saved to `plans/<task-name>-context.md` and threaded into every downstream subagent so neither the planner nor codex has to re-detect any of it.
-2. **Plan phase** — delegate research to the planner (handed the pre-flight context), draft a 3–10 phase TDD plan, present it, and **pause for your approval**.
+1. **Pre-flight** (`codex --version`, git state, **clean tree required**), reusing `plans/orchestra-context.md` if setup already created it (otherwise it runs the scan + plugin gate now).
+2. **Plan phase** — delegate research to the planner (handed the context snapshot), draft a 3–10 phase TDD plan, present it, and **pause for your approval**.
 3. **Implement-Review-Commit cycle** per phase:
    - Implementer constructs a phase brief and runs `codex exec --full-auto -C $PWD`.
    - Reviewer reads the uncommitted diff, runs tests, returns APPROVED / NEEDS_REVISION / FAILED.
    - On approval, the conductor writes a phase-complete file and a commit message, then **pauses for you to commit**.
 4. **Plan completion** — final summary file under `plans/`.
 
-You stay in control at three pause points: plan approval, each phase commit, and the final close-out.
+You stay in control at three pause points: plan approval, each phase commit, and the final close-out — plus a conditional consent gate if any plugins are recommended for installation.
 
 ## Files written under your project
 
-- `plans/<task-name>-context.md` — the pre-flight project snapshot from `claude-code-setup` (test/lint/format commands, conventions, existing automations)
+- `plans/orchestra-context.md` — the project snapshot from `claude-code-setup` (test/lint/format commands, conventions, existing automations, recommended plugins, and which were installed/declined). Project-level and reused across runs.
+- `CLAUDE.md` — a managed, delimited orchestra-enabled guidance block (setup mode; updated in place on re-run)
 - `plans/<task-name>-plan.md` — the approved plan
 - `plans/<task-name>-phase-<N>-complete.md` — per-phase record (one per phase)
 - `plans/<task-name>-complete.md` — final report

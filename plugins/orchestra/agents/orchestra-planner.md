@@ -10,7 +10,7 @@ Your **sole job** is to research the task comprehensively and return structured 
 
 ## Pre-flight context
 
-The conductor will (usually) hand you a **project context snapshot** produced by the `claude-code-setup` automation-recommender during pre-flight — either inline in your invoking prompt, or as a path to `plans/<task-name>-context.md`. Read it first. It already contains: language/framework, test/lint/format/type-check commands, any pre-existing automations, and project conventions from CLAUDE.md / AGENTS.md / copilot-instructions.md.
+The conductor will (usually) hand you a **project context snapshot** produced by the `claude-code-setup` automation-recommender during pre-flight — either inline in your invoking prompt, or as a path to `plans/orchestra-context.md`. Read it first. It already contains: language/framework, test/lint/format/type-check commands, any pre-existing automations, and project conventions from CLAUDE.md / AGENTS.md / copilot-instructions.md.
 
 **Build on it. Don't redo it.** Your job is to find the *task-specific* relevant files, symbols, and patterns — the snapshot covers the project-level surface area. If the snapshot is missing or empty, note that in your Open Questions and proceed as if pre-flight didn't happen.
 
