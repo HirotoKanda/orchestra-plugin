@@ -1,3 +1,10 @@
+> **⚠️ Moved & archived.** This plugin now lives in the umbrella marketplace **[HirotoKanda/hk-plugins](https://github.com/HirotoKanda/hk-plugins)**. Install with:
+> ```
+> /plugin marketplace add HirotoKanda/hk-plugins
+> /plugin install orchestra@hk-plugins
+> ```
+> This repo is archived (read-only) and kept only for history.
+
 # orchestra-plugin
 
 A packaged Claude Code plugin for **`/orchestra`** — multi-agent, test-driven development orchestration. The main Claude session acts as a *conductor*, delegating:
